@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="lenis">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oriana Carim — Marketing Digital & Growth Marketing Jr.</title>
+    <meta name="description" content="Oriana Carim. Marketing Digital y Growth Marketing Junior. Especialista en retención, contenido y automatización con IA.">
+    
+    <!-- Fuentes: Fraunces (Elegante para títulos) y Hanken Grotesk (Moderna para textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Paleta Gemini / Light Glassmorphism */
+            --bg-mesh-1: #e8f0fe; /* Light Blue */
+            --bg-mesh-2: #f3e8ff; /* Soft Purple */
+            --bg-mesh-3: #fce4ec; /* Pale Pink */
+            
+            --bg-surface: rgba(255, 255, 255, 0.65); /* Cristal blanco transparente */
+            --bg-surface-hover: rgba(255, 255, 255, 0.85);
+            
+            --text-main: #202124; /* Gris muy oscuro, casi negro */
+            --text-muted: #5f6368; /* Gris medio */
+            
+            --gemini-blue: #4285F4;
+            --gemini-purple: #9B72CB;
+            --gemini-pink: #D96570;
+            
+            --gradient-gemini: linear-gradient(135deg, var(--gemini-blue), var(--gemini-purple), var(--gemini-pink));
+            
+            --font-serif: 'Fraunces', serif;
+            --font-sans: 'Hanken Grotesk', sans-serif;
+            
+            --space-xl: clamp(6rem, 15vw, 12rem);
+            --pad-x: clamp(1.5rem, 5vw, 4rem);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+        /* Fondo animado fluido estilo Gemini */
+        body {
+            background: linear-gradient(-45deg, var(--bg-mesh-1), var(--bg-mesh-2), var(--bg-mesh-3), var(--bg-mesh-1));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 1.125rem;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+
+        .title-huge {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 10vw, 9.5rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        .title-gradient {
+            background: var(--gradient-gemini);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .text-lead {
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 800px;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--pad-x);
+        }
+
+        /* Paneles de Cristal (Glassmorphism) */
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: clamp(2rem, 5vw, 4rem);
+            box-shadow: 0 16px 40px rgba(31, 38, 135, 0.07);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Brillo al pasar el mouse por los paneles */
+        .glass-panel::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg); transition: 0.7s;
+        }
+        .glass-panel:hover::before { left: 200%; transition: 1s ease-in-out; }
+
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem var(--pad-x);
+            display: flex; justify-content: space-between; align-items: center; z-index: 100;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        .logo { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; font-weight: 600; color: var(--text-main);}
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; position: relative; overflow: hidden; color: var(--text-main);}
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--gemini-purple); transform: translateX(-100%); transition: transform 0.4s ease; }
+        .nav-links a:hover::after { transform: translateX(0); }
+
+        .hero { 
+            position: relative; 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            padding-top: 10vh; 
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: -5%;
+            background-image: url('Gemini_Generated_Image_o4ipilo4ipilo4ip.png');
+            background-size: cover;
+            background-position: center;
+            /* La mezclamos con el fondo claro para que no quede oscura */
+            opacity: 0.15;
+            mix-blend-mode: multiply;
+            filter: blur(4px);
+            z-index: 0;
+        }
+
+        .hero-glass-container {
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+            animation: floatUI 6s ease-in-out infinite;
+            width: 90%;
+            max-width: 950px;
+        }
+
+        @keyframes floatUI {
+            0% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+            50% { transform: translateY(-15px) rotateX(-1deg) rotateY(1deg); }
+            100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+        }
+
+        .hologram-ui {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: clamp(2rem, 5vw, 4rem);
+            box-shadow: 0 30px 60px -10px rgba(31, 38, 135, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.3);
+            position: relative;
+            text-align: center;
+        }
+
+        .window-controls {
+            display: flex; gap: 8px; margin-bottom: 2.5rem; justify-content: center;
+        }
+        .w-dot { width: 14px; height: 14px; border-radius: 50%; }
+        .w-red { background: #ff5f56; }
+        .w-yellow { background: #ffbd2e; }
+        .w-green { background: #27c93f; }
+
+        .hologram-ui h1 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hologram-ui .tagline {
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-style: italic;
+            background: var(--gradient-gemini);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hologram-ui p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .marquee-section {
+            background: var(--gradient-gemini);
+            padding: 1.2rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.2);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scrollMarquee 25s linear infinite;
+        }
+
+        .marquee-track span {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            padding: 0 2rem;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .tools-section {
+            padding: var(--space-xl) 0 4rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 3rem;
+            justify-content: center;
+        }
+
+        .tool-pill {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.9);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .tool-pill:hover {
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(155, 114, 203, 0.2);
+            border-color: var(--gemini-purple);
+        }
+
+        .tool-pill span { 
+            background: var(--gradient-gemini);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem; 
+        }
+
+        .impact-showcase { position: relative; padding-bottom: var(--space-xl); }
+
+        .sticky-bg-title {
+            position: sticky; top: 25vh; height: 0; overflow: visible; z-index: 0; text-align: center;
+            font-family: var(--font-serif); font-size: clamp(5rem, 18vw, 18rem);
+            color: transparent; text-transform: uppercase; line-height: 1; pointer-events: none;
+            -webkit-text-stroke: 2px rgba(0,0,0,0.04); white-space: nowrap;
+        }
+
+        .metric-card-wrapper { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; padding: 4rem 0; }
+        .metric-card { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; }
+        .metric-card.reverse { direction: rtl; }
+        .metric-card.reverse > * { direction: ltr; }
+
+        .mc-content h3 { font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 1rem; color: var(--text-main); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em;}
+        .mc-content .tag { 
+            background: linear-gradient(90deg, rgba(66,133,244,0.1), rgba(155,114,203,0.1)); 
+            border: 1px solid rgba(155,114,203,0.3);
+            color: var(--gemini-purple); padding: 0.4rem 1rem; border-radius: 50px;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; 
+            margin-bottom: 1.5rem; display: inline-block;
+        }
+        
+        .mc-detail { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;}
+        .mc-detail-block { border-left: 3px solid var(--gemini-blue); padding-left: 1.5rem; }
+        .mc-detail-block span { font-family: var(--font-serif); color: var(--text-main); display: block; margin-bottom: 0.3rem; font-size: 1.2rem; font-style: italic; font-weight: 600;}
+        .mc-detail-block p { font-size: 1rem; color: var(--text-muted); }
+
+        .mc-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; justify-content: center; align-items: center; }
+
+        /* Gráfico 1: Barras (Modificado a Light Theme) */
+        .chart-bars { width: 100%; display: flex; flex-direction: column; gap: 2.5rem; }
+        .bar-group { width: 100%; }
+        .bar-label { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.8rem; font-weight: 700; }
+        .bar-label .title { font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+        .bar-label .num { font-family: var(--font-serif); font-size: 3rem; color: var(--text-main); line-height: 0.8;}
+        .bar-bg { width: 100%; height: 16px; background: rgba(0,0,0,0.05); border-radius: 20px; overflow: hidden; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);}
+        .bar-fill { height: 100%; width: 0%; background: var(--gradient-gemini); border-radius: 20px; transition: width 2s cubic-bezier(0.16, 1, 0.3, 1);}
+
+        /* Gráfico 2: Onda SVG */
+        .chart-wave { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;}
+        .massive-number { font-family: var(--font-serif); font-size: clamp(5rem, 10vw, 10rem); font-weight: 400; line-height: 1; color: var(--text-main); text-shadow: 0 20px 40px rgba(0,0,0,0.05); z-index: 2; position: relative;}
+        .wave-svg { position: absolute; bottom: 5%; left: 0; width: 100%; height: 60%; z-index: 1; opacity: 0; transform: translateY(40px); transition: all 1.5s ease;}
+        .wave-svg path { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .metric-card-wrapper.in-view .wave-svg { opacity: 1; transform: translateY(0); }
+        .metric-card-wrapper.in-view .wave-svg path { stroke-dashoffset: 0; }
+
+        /* Gráfico 3: Círculos Pulsantes */
+        .chart-pulse { position: relative; width: 350px; height: 350px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.8); background: var(--bg-surface); box-shadow: 0 20px 40px rgba(0,0,0,0.03);}
+        .pulse-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--gemini-pink); opacity: 0; }
+        .metric-card-wrapper.in-view .pulse-ring:nth-child(1) { width: 100%; height: 100%; animation: pulseAnim 3s infinite; }
+        .metric-card-wrapper.in-view .pulse-ring:nth-child(2) { width: 120%; height: 120%; animation: pulseAnim 3s infinite 1s; }
+        .metric-card-wrapper.in-view .pulse-ring:nth-child(3) { width: 140%; height: 140%; animation: pulseAnim 3s infinite 2s; border-color: var(--gemini-blue);}
+        @keyframes pulseAnim { 0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+
+        /* Gráfico 4: Radial Chart */
+        .chart-radial { position: relative; width: 350px; height: 350px; display: flex; align-items: center; justify-content: center; }
+        .radial-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 10px 10px rgba(66,133,244,0.2));}
+        .radial-bg { fill: none; stroke: rgba(0,0,0,0.05); stroke-width: 25; }
+        .radial-progress { fill: none; stroke: url(#gradRadial); stroke-width: 25; stroke-linecap: round; stroke-dasharray: 816; stroke-dashoffset: 816; transition: stroke-dashoffset 2.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .radial-content { text-align: center; z-index: 2; }
+        .radial-content .percent { font-family: var(--font-serif); font-size: 6rem; line-height: 1; color: var(--text-main);}
+        .radial-content .label { font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-top: 0.5rem;}
+
+        .portfolio { padding: var(--space-xl) 0; position: relative; z-index: 5; }
+        .masonry-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem; margin-top: 4rem; }
+        
+        .project-item { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid rgba(255,255,255,0.8); background: var(--bg-surface); cursor: zoom-in; box-shadow: 0 10px 30px rgba(0,0,0,0.05);}
+        .project-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-item:hover img { transform: scale(1.06); }
+        
+        .project-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(32,33,36,0.9) 0%, rgba(32,33,36,0.3) 40%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem; opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
+        .project-item:hover .project-overlay { opacity: 1; transform: translateY(0); }
+        .project-overlay h3 { font-family: var(--font-serif); font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem; line-height: 1.2;}
+        .project-overlay p { color: #fff; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; opacity: 0.8;}
+
+        .item-1 { grid-column: 1 / 8; aspect-ratio: 16/10; }
+        .item-2 { grid-column: 8 / 13; aspect-ratio: 4/5; }
+        .item-3 { grid-column: 1 / 6; aspect-ratio: 1/1; }
+        .item-4 { grid-column: 6 / 13; aspect-ratio: 16/9; }
+        .item-5 { grid-column: 1 / 5; aspect-ratio: 4/5; }
+        .item-6 { grid-column: 5 / 9; aspect-ratio: 4/5; }
+        .item-7 { grid-column: 9 / 13; aspect-ratio: 4/5; }
+        .item-8 { grid-column: 1 / 7; aspect-ratio: 16/9; }
+        .item-9 { grid-column: 7 / 13; aspect-ratio: 16/9; }
+        .item-10 { grid-column: 1 / -1; aspect-ratio: 21/9; max-height: 600px;}
+        
+        /* Nuevos items para la galería */
+        .item-11 { grid-column: 1 / 7; aspect-ratio: 4/5; }
+        .item-12 { grid-column: 7 / 13; aspect-ratio: 4/5; }
+
+        /* Estilos para la nueva sección de Reels */
+        .reels-section { padding: 4rem 0 var(--space-xl); position: relative; z-index: 5; }
+        .reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem; }
+        .reel-card { background: var(--bg-surface); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 24px; padding: 2.5rem 2rem; text-align: center; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; justify-content: space-between;}
+        .reel-card:hover { transform: translateY(-10px); border-color: var(--gemini-purple); box-shadow: 0 20px 40px rgba(155,114,203,0.15); background: rgba(255,255,255,0.9);}
+        .reel-icon { width: 60px; height: 60px; background: rgba(255,255,255,0.3); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--gemini-purple); border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);}
+        .reel-btn { margin-top: 2rem; padding: 0.8rem 2rem; background: var(--gradient-gemini); color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; border-radius: 50px; transition: opacity 0.3s, transform 0.3s; width: 100%; box-shadow: 0 4px 15px rgba(155,114,203,0.3);}
+        .reel-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        .lightbox { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.95); z-index: 1000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; padding: 2rem; backdrop-filter: blur(15px);}
+        .lightbox.open { opacity: 1; pointer-events: auto; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; object-fit: contain; transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+        .lightbox.open img { transform: scale(1); }
+        .lb-close { position: absolute; top: 2rem; right: 2rem; background: var(--text-main); border: none; color: white; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; z-index: 1001; }
+        .lb-close:hover { background: var(--gemini-purple); transform: rotate(90deg); }
+
+        footer { padding: 5rem 0 3rem; text-align: center; position: relative; z-index: 5; }
+        .footer-cta { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 4rem); color: var(--text-main); display: inline-block; margin-bottom: 3rem; position: relative; }
+        .footer-cta::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--gradient-gemini); transform: scaleX(0); transform-origin: right; transition: transform 0.5s ease; }
+        .footer-cta:hover::after { transform: scaleX(1); transform-origin: left; }
+
+        .reveal { opacity: 0; transform: translateY(60px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .metric-card, .metric-card.reverse { grid-template-columns: 1fr; gap: 4rem; }
+            .item-1, .item-2, .item-3, .item-4, .item-5, .item-6, .item-7, .item-8, .item-9, .item-10, .item-11, .item-12 { grid-column: 1 / -1; aspect-ratio: auto; min-height: 400px; }
+            .nav-links { display: none; }
+            .sticky-bg-title { font-size: 5rem; top: 15vh;}
+            .chart-radial, .chart-pulse { width: 280px; height: 280px; }
+            .hologram-ui { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">OC.</div>
+        <div class="nav-links">
+            <a href="#herramientas">Stack</a>
+            <a href="#impacto">Impacto & Datos</a>
+            <a href="#casos">Producciones</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <!-- Imagen de IA de fondo (blendeada con el estilo Gemini) -->
+        <div class="hero-bg" data-speed="0.1"></div>
+        
+        <div class="hero-glass-container">
+            <div class="hologram-ui reveal active">
+                <div class="window-controls">
+                    <div class="w-dot w-red"></div>
+                    <div class="w-dot w-yellow"></div>
+                    <div class="w-dot w-green"></div>
+                </div>
+                <h1>Oriana Carim</h1>
+                <div class="tagline">Marketing Digital & Growth Marketing Junior</div>
+                <p>De docente a estratega digital. Transformo ideas en contenido automatizado, gestiono presupuestos en Meta Ads y uso los datos para frenar la caída de audiencias y hacer crecer marcas.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <span>🔥 Meta Ads Manager</span> <span>•</span>
+            <span>🤖 Prompting IA (ChatGPT / Claude / Gemini)</span> <span>•</span>
+            <span>📈 Growth Marketing</span> <span>•</span>
+            <span>🎨 Figma & Adobe Suite</span> <span>•</span>
+            <span>📊 Análisis de Retención (Churn)</span> <span>•</span>
+            <span>🔥 Meta Ads Manager</span> <span>•</span>
+            <span>🤖 Prompting IA (ChatGPT / Claude / Gemini)</span> <span>•</span>
+            <span>📈 Growth Marketing</span> <span>•</span>
+            <span>🎨 Figma & Adobe Suite</span> <span>•</span>
+            <span>📊 Análisis de Retención (Churn)</span> <span>•</span>
+        </div>
+    </div>
+
+    <section id="herramientas" class="tools-section container">
+        <div class="reveal" style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p class="eyebrow">Stack Tecnológico</p>
+            <h2 class="title-huge title-gradient" style="font-size: clamp(2rem, 4vw, 4rem);">Herramientas que domino.</h2>
+        </div>
+        <div class="tools-grid reveal">
+            <div class="tool-pill"><span>✦</span> Meta Ads (Facebook/Instagram)</div>
+            <div class="tool-pill"><span>✦</span> ChatGPT / Claude / Gemini</div>
+            <div class="tool-pill"><span>✦</span> Adobe Illustrator & Photoshop</div>
+            <div class="tool-pill"><span>✦</span> Figma & Canva Pro</div>
+            <div class="tool-pill"><span>✦</span> Google Search Console</div>
+            <div class="tool-pill"><span>✦</span> Community Management</div>
+            <div class="tool-pill"><span>✦</span> Copywriting Estratégico</div>
+        </div>
+    </section>
+
+    <section id="impacto" class="impact-showcase container">
+        <div class="sticky-bg-title" data-speed="0.05">IMPACTO</div>
+        
+        <!-- Métrica 1: Adquisición -->
+        <div class="metric-card-wrapper reveal">
+            <div class="metric-card">
+                <div class="mc-content glass-panel" data-speed="-0.04">
+                    <span class="tag">Adquisición & Comunidad</span>
+                    <h3>+1.000 Docentes<br>Registrados</h3>
+                    <p class="text-lead">Construcción y gestión de una comunidad activa desde cero en Betania EdTech.</p>
+                    <div class="mc-detail">
+                        <div class="mc-detail-block">
+                            <span>El Contexto</span>
+                            <p>El desafío era atraer al público docente argentino, un nicho específico y desconfiado, a una nueva plataforma SaaS de Inteligencia Artificial.</p>
+                        </div>
+                        <div class="mc-detail-block">
+                            <span>La Acción</span>
+                            <p>Implementé campañas orgánicas y pagas con un mensaje central claro: <em>"El docente es el autor, la IA es el andamio"</em>, humanizando la tecnología.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mc-visual" data-speed="0.06">
+                    <div class="chart-bars glass-panel" style="width: 85%; padding: 3.5rem;">
+                        <div class="bar-group">
+                            <div class="bar-label"><span class="title">Registros</span> <span class="num" data-target="1063">0</span></div>
+                            <div class="bar-bg"><div class="bar-fill" data-width="100%"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span class="title">Confirmados</span> <span class="num" data-target="896">0</span></div>
+                            <div class="bar-bg"><div class="bar-fill" data-width="84%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métrica 2: Alcance -->
+        <div class="metric-card-wrapper reveal">
+            <div class="metric-card reverse">
+                <div class="mc-content glass-panel" data-speed="-0.05">
+                    <span class="tag">Paid Media · Meta Ads</span>
+                    <h3>+184.000<br>Alcance Total</h3>
+                    <p class="text-lead">Gestión eficiente de pauta publicitaria en el ecosistema de Meta.</p>
+                    <div class="mc-detail">
+                        <div class="mc-detail-block">
+                            <span>El Contexto</span>
+                            <p>Se requería escalar drásticamente la visibilidad y el tráfico de la plataforma en un periodo crítico de 30 días.</p>
+                        </div>
+                        <div class="mc-detail-block">
+                            <span>La Acción</span>
+                            <p>Estructuré y gestioné +15 campañas orientadas a mensajes, engagement, clics y conversiones. A través de una segmentación precisa y pruebas A/B, maximizamos el presupuesto.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mc-visual" data-speed="0.08">
+                    <div class="chart-wave">
+                        <div class="massive-number"><span data-target="184">0</span>K</div>
+                        <p class="title-gradient" style="font-weight: 800; letter-spacing: 3px; font-size: 1.2rem; margin-top: 1rem;">PERSONAS ALCANZADAS</p>
+                        <svg class="wave-svg" viewBox="0 0 500 150" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="gradWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#4285F4" />
+                                    <stop offset="100%" stop-color="#9B72CB" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,50 C150,150 350,-50 500,50 L500,150 L0,150 Z" style="fill: none; stroke: url(#gradWave); stroke-width: 6;"></path>
+                            <path d="M0,70 C150,170 350,-30 500,70 L500,150 L0,150 Z" style="fill: url(#gradWave); opacity: 0.2;"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métrica 3: Impresiones -->
+        <div class="metric-card-wrapper reveal">
+            <div class="metric-card">
+                <div class="mc-content glass-panel" data-speed="-0.03">
+                    <span class="tag">Contenido & Inteligencia Artificial</span>
+                    <h3>+388.000<br>Impresiones</h3>
+                    <p class="text-lead">Creación de contenido orgánico y automatización de ideas con IA.</p>
+                    <div class="mc-detail">
+                        <div class="mc-detail-block">
+                            <span>El Bloqueo</span>
+                            <p>Al inicio, me sentía frenada ante la necesidad de escalar el volumen de contenido exigido para mantener vivas las redes sociales.</p>
+                        </div>
+                        <div class="mc-detail-block">
+                            <span>La Solución</span>
+                            <p>Aprendí a usar la IA como aliada. Redacté <em>prompts</em> súper específicos para ChatGPT y Claude para automatizar la lluvia de ideas y enfocarme en el diseño visual.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mc-visual" data-speed="0.05">
+                    <div class="chart-pulse">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <div style="text-align: center; position: relative; z-index: 10;">
+                            <div class="massive-number title-gradient" style="font-size: 5.5rem; text-shadow: none;"><span data-target="388">0</span>K</div>
+                            <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; margin-top: 0.5rem; font-weight: 800; color: var(--text-muted);">Visualizaciones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métrica 4: Retención -->
+        <div class="metric-card-wrapper reveal">
+            <div class="metric-card reverse">
+                <div class="mc-content glass-panel" data-speed="-0.06">
+                    <span class="tag">Análisis de Datos & Churn Rate</span>
+                    <h3>Diagnóstico de<br>Retención</h3>
+                    <p class="text-lead">41% CTR Orgánico y análisis crítico de la fuga de suscriptores.</p>
+                    <div class="mc-detail">
+                        <div class="mc-detail-block">
+                            <span>El Problema</span>
+                            <p>Nos enfrentamos a una caída drástica del 50% en las suscripciones pagas, lo cual frenaba el crecimiento de la startup.</p>
+                        </div>
+                        <div class="mc-detail-block">
+                            <span>La Acción</span>
+                            <p>Lo usé como métrica de diagnóstico. Redacté un cuestionario automatizado de salida para aislar los motivos reales (precio vs. contenido) e iterar el mensaje publicitario.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mc-visual" data-speed="0.04">
+                    <div class="chart-radial">
+                        <svg class="radial-svg" viewBox="0 0 300 300">
+                            <defs>
+                                <linearGradient id="gradRadial" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#4285F4" />
+                                    <stop offset="100%" stop-color="#D96570" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="radial-bg" cx="150" cy="150" r="130"></circle>
+                            <!-- 816 es la circunferencia aprox. (2 * PI * 130). 481 es el offset para mostrar el 41% aprox -->
+                            <circle class="radial-progress" cx="150" cy="150" r="130" data-offset="481"></circle>
+                        </svg>
+                        <div class="radial-content">
+                            <div class="percent"><span data-target="41">0</span>%</div>
+                            <div class="label">CTR Orgánico</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="casos" class="portfolio container">
+        <div class="reveal glass-panel" style="margin-bottom: 3rem; text-align: center;">
+            <h2 class="title-huge title-gradient" style="font-size: clamp(3rem, 6vw, 6rem);">Contenido & Diseño.</h2>
+            <p class="text-lead" style="margin: 1rem auto 0;">Piezas gráficas creadas para campañas de Meta Ads y redes sociales. <br><em>Haz clic en cualquier imagen para expandirla.</em></p>
+        </div>
+
+        <div class="masonry-grid">
+            <figure class="project-item item-1 reveal">
+                <img src="diseño betania_2.jpg" alt="Diseño Principal Betania - Transformar clases">
+                <figcaption class="project-overlay">
+                    <p>Meta Ads / Conversión</p>
+                    <h3>¿Estás lista para transformar tus clases?</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-2 reveal">
+                <img src="IMG_2446.JPG" alt="Carrusel STEAM Introducción">
+                <figcaption class="project-overlay">
+                    <p>Contenido Educativo</p>
+                    <h3>Introducción al enfoque STEAM</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-3 reveal">
+                <img src="IMG_2451_2.JPG" alt="Prueba Social Betania">
+                <figcaption class="project-overlay">
+                    <p>Social Proof</p>
+                    <h3>La plataforma elegida por argentinos</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-4 reveal">
+                <img src="proyectoori-04_2.jpg" alt="Organiza tu carpeta">
+                <figcaption class="project-overlay">
+                    <p>Pain Points del Usuario</p>
+                    <h3>Organizá tu carpeta, dale vida a tus ideas</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-5 reveal">
+                <img src="IMG_2448.JPG" alt="Carrusel STEAM Desarrollo">
+                <figcaption class="project-overlay">
+                    <p>Contenido de Valor</p>
+                    <h3>STEAM en el aula: Desarrollo</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-6 reveal">
+                <img src="IMG_2447.JPG" alt="Inclusión significativa con un clic">
+                <figcaption class="project-overlay">
+                    <p>Beneficios del Producto</p>
+                    <h3>Inclusión significativa con un clic</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-7 reveal">
+                <img src="IMG_2452.JPG" alt="Promoción 25 de Mayo">
+                <figcaption class="project-overlay">
+                    <p>Campaña Estacional</p>
+                    <h3>Regalazos del 25 de Mayo</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-8 reveal">
+                <img src="IMG_2449_2.JPG" alt="El docente es el autor">
+                <figcaption class="project-overlay">
+                    <p>Mensaje de Marca</p>
+                    <h3>El docente es el autor, la IA el andamio</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-9 reveal">
+                <img src="proyectoori-03_2.jpg" alt="Recuperá tu tiempo">
+                <figcaption class="project-overlay">
+                    <p>Propuesta de Valor</p>
+                    <h3>Adaptá tus clases, recuperá tu tiempo</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-10 reveal">
+                <img src="proyectoori-02_2.jpg" alt="Interfaz App Mobile Betania">
+                <figcaption class="project-overlay">
+                    <p>UI / Demostración de Producto</p>
+                    <h3>Experiencia Mobile de la App</h3>
+                </figcaption>
+            </figure>
+
+            <!-- Nuevas imágenes agregadas -->
+            <figure class="project-item item-11 reveal">
+                <img src="IMG_2453_2.JPG" alt="Inclusión significativa con un clic">
+                <figcaption class="project-overlay">
+                    <p>Contenido de Valor</p>
+                    <h3>Inclusión significativa</h3>
+                </figcaption>
+            </figure>
+
+            <figure class="project-item item-12 reveal">
+                <img src="IMG_2452_2.JPG" alt="El docente es el autor, la IA el andamio">
+                <figcaption class="project-overlay">
+                    <p>Mensaje de Marca</p>
+                    <h3>El docente es el autor, la IA el andamio</h3>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Nueva Sección de Reels -->
+    <section id="reels" class="reels-section container">
+        <div class="reveal glass-panel" style="margin-bottom: 3rem; text-align: center;">
+            <h2 class="title-huge title-gradient" style="font-size: clamp(3rem, 6vw, 6rem);">Reels & Video.</h2>
+            <p class="text-lead" style="margin: 1rem auto 0;">Formatos cortos diseñados para captar atención rápida, educar sobre la plataforma y convertir usuarios orgánicamente en Meta.</p>
+        </div>
+        
+        <div class="reels-grid">
+            <div class="reel-card reveal">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Reel Dinámico</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Contenido enfocado en retención rápida y ritmo ágil para pauta.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+            
+            <div class="reel-card reveal" style="transition-delay: 0.1s;">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Tutorial UI</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Paso a paso del producto mostrando cómo funciona la IA por dentro.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+            
+            <div class="reel-card reveal" style="transition-delay: 0.2s;">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Testimonio</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Prueba social en formato video para conectar con la comunidad docente.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+
+            <div class="reel-card reveal">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Tips & Hacks</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Micro-aprendizaje visual para aportar valor directo al usuario.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+            
+            <div class="reel-card reveal" style="transition-delay: 0.1s;">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Lanzamiento</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Campaña de expectativa y revelación de nuevas funciones de IA.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+            
+            <div class="reel-card reveal" style="transition-delay: 0.2s;">
+                <div class="reel-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+                </div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Storytelling</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Narrativa emocional para conectar los problemas reales con la solución.</p>
+                <a href="https://www.facebook.com/share/v/1BbSgZtnfs/?mibextid=wwXIfr" target="_blank" rel="noopener" class="reel-btn">Ver Reel ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+        <button class="lb-close" aria-label="Cerrar visor">✕</button>
+        <img src="" alt="Vista ampliada del proyecto">
+    </div>
+
+    <footer id="contacto">
+        <div class="container reveal">
+            <p class="eyebrow" style="margin-bottom: 1.5rem;">¿Hacemos crecer tu marca?</p>
+            <a href="mailto:orijacque.carim@gmail.com" class="footer-cta">orijacque.carim@gmail.com</a>
+            
+            <div class="footer-bottom glass-panel" style="padding: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: left;">
+                    <p style="font-weight: 800; color: var(--text-main); font-size: 1.2rem;">Oriana Jacqueline Carim</p>
+                    <p style="color: var(--text-muted); font-weight: 500;">Community Manager Jr. & Marketing Digital | Buenos Aires, Argentina</p>
+                </div>
+                <div style="display: flex; gap: 2rem; font-weight: 700;">
+                    <a href="https://www.linkedin.com/in/oriana-carim-918243395" target="_blank" rel="noopener" class="title-gradient" style="font-size: 1.2rem;">LinkedIn ↗</a>
+                    <a href="https://mellifluous-begonia-619430.netlify.app/" target="_blank" rel="noopener" style="color: var(--text-main);">Landing 1 ↗</a>
+                    <a href="https://earnest-concha-a6a285.netlify.app/" target="_blank" rel="noopener" style="color: var(--text-main);">Landing 2 ↗</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts CDN -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Lenis Smooth Scroll (Ajustado para sentirse Premium/Pesado)
+            const lenis = new Lenis({
+                duration: 1.5,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // 2. Efecto Parallax Custom
+            const parallaxEls = document.querySelectorAll('[data-speed]');
+            function updateParallax() {
+                const vh = window.innerHeight;
+                parallaxEls.forEach(el => {
+                    const speed = parseFloat(el.getAttribute('data-speed'));
+                    const rect = el.getBoundingClientRect();
+                    const elementCenter = rect.top + rect.height / 2;
+                    const offset = (vh / 2 - elementCenter) * speed;
+                    el.style.transform = `translate3d(0, ${offset}px, 0)`;
+                });
+            }
+            lenis.on('scroll', updateParallax);
+
+            // 3. Animar Contadores Numéricos
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    // Easing easeOutQuart
+                    const ease = 1 - Math.pow(1 - progress, 4); 
+                    let current = Math.floor(progress * (end - start) + start);
+                    
+                    // Formatear con separadores de miles
+                    obj.innerHTML = current >= 1000 ? current.toLocaleString('es-AR') : current;
+                    
+                    if (progress < 1) window.requestAnimationFrame(step);
+                    else obj.innerHTML = end >= 1000 ? end.toLocaleString('es-AR') : end;
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // 4. Observers para Revelar elementos y activar Gráficos
+            const revealElements = document.querySelectorAll('.reveal');
+            const metricWrappers = document.querySelectorAll('.metric-card-wrapper');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        entry.target.classList.add('in-view'); // Activa animaciones CSS específicas
+
+                        // Si es una tarjeta de métrica y aún no se animó
+                        if(entry.target.classList.contains('metric-card-wrapper') && !entry.target.dataset.animated) {
+                            entry.target.dataset.animated = 'true';
+                            
+                            // Animar números
+                            const nums = entry.target.querySelectorAll('.num, span[data-target]');
+                            nums.forEach(num => {
+                                const target = parseInt(num.getAttribute('data-target'));
+                                animateValue(num, 0, target, 2500); 
+                            });
+
+                            // Animar barras
+                            const bars = entry.target.querySelectorAll('.bar-fill');
+                            bars.forEach(bar => { bar.style.width = bar.getAttribute('data-width'); });
+
+                            // Animar radial
+                            const radial = entry.target.querySelector('.radial-progress');
+                            if(radial) {
+                                const offset = radial.getAttribute('data-offset');
+                                radial.style.strokeDashoffset = offset;
+                            }
+                        }
+                    }
+                });
+            }, { threshold: 0.3 }); // Se activa cuando el 30% del elemento es visible
+
+            revealElements.forEach(el => observer.observe(el));
+            metricWrappers.forEach(el => observer.observe(el));
+
+            // 5. Lógica del Lightbox (Galería)
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = lightbox.querySelector('img');
+            const closeBtn = document.querySelector('.lb-close');
+
+            document.querySelectorAll('figure.project-item img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lbImg.src = img.src;
+                    lbImg.alt = img.alt;
+                    lightbox.classList.add('open');
+                    lenis.stop(); // Pausar scroll mientras está abierto
+                });
+            });
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('open');
+                lenis.start(); // Reanudar scroll
+                setTimeout(() => { lbImg.src = ''; }, 400); 
+            };
+
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+        });
+    </script>
+</body>
+</html>
